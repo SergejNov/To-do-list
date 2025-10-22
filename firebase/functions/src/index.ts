@@ -34,15 +34,15 @@ setGlobalOptions({ maxInstances: 10 });
 import * as admin from 'firebase-admin';
 import { onRequest } from 'firebase-functions/v2/https';
 import { Request, Response } from 'express';
-import * as dotenv from 'dotenv';
-dotenv.config({ path: '../dotenv.env' });
+import { FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY } from './config';
+
 // Initialize Firebase Admin
 const adminConfig = {
-  projectId: 'to-do-list-382ed',
+  projectId: FIREBASE_PROJECT_ID,
   credential: admin.credential.cert({
-    projectId: 'to-do-list-382ed',
-    clientEmail: 'firebase-adminsdk-fbsvc@to-do-list-382ed.iam.gserviceaccount.com',
-    privateKey: "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCyFAExkKnoZXga\nmbKp/XUGhR5pYItbVPHSo+tHVLlC+ixE4v022vr6e8BwDbSaPjmxLsPUNdNTl1GG\ncfLgcwQ+xEkuDoE/6vEBRd6BCUJupeNrWivW2FblG2fYl2ZjywEDfjyaC9/QeHjE\nIb4NZ2cbJrtU2gv7pN+/iXR3yDl0OHwjsJOv1GuwlCYG9FWNsXQlI7FjifoqLrlz\n2si/5nNRkw1DK2/xArgNVJXiBNAhoMtQrk9Kxgi3Z8TlELoah5mtr7lA4eoD/R94\nuASZ//YZhnAfZOdZFRMgQKjVVFd9vBBCopgA9vgvM6nmygfP6dfPgfCp/2QSLaVw\n92ic6kYRAgMBAAECggEABknPDftECLUWk+fkB30wBfoq7AExApliDbRkoUj0XtFb\nQVZ7pxV+AdzfW4WcYEr8ug1C9IovC3dfNV5uO29MUdQYGnSAK2vmNUuMkyVqz2Hz\nwS12uVg730zDssIL50+6mi85wB3VujSa3SAs6CfD3BFW0aT+gdUdYpPdxUIQh1JN\nHVwWePAcfbQm1xMr/HusRpShRjRZTVIe71VaGxAiAHstwLFCFIw5x0I+9mcLoxCH\nv1ZZf9vrUJVLAKZ5M1t5AC66Xx0v8oOUVhkminhv91/1AyAqyjoKf7qWxwjk+pj5\n/mTeS6IQBNJfP6zA9Qr7S2KIUhkk9wNMbXjjcwvWEQKBgQDw8MFullMLU8uXFdNc\nCyS6/K5hqAqoP7gIq+LHY46z3+Gt2xh1Qqr0A40gNURaPkRwDwdOexojnHVe/Kbg\n2wFwR8ejV3XH/aArzV+ZRT9f+SMhwCFyDn65zqWHmsN4mulYfF/GnKzQrL3clQdX\nSHU+DdM35nfIumxzMraEb4hFiQKBgQC9NWaTof/82nxymS91fyiAYehX9tSwgQZN\nECvWSLWLqWzDVl+3+LpYtjtA1ntf4/NfR/Jodz2WrRcdNbYNz5YNHiUWAyKCWgsc\nPzBqREzUpaMQFaBxWTUsPUUfcfeNHKBgSgYDCCjlgrGHSti3Pns6Y958hGzpugKw\ndQe81PBiSQKBgBbhxn0KKbjZrGwc1oXXSRW5CZacruZrpr6sFE17VwIeMQCh3iDE\nxBeIfs6gQG2RnE5IHxmE92aKZVswA2k3Y1uWdY89ryHfJGcEih+0Q+CJeJyr8oEy\nfzaGOZI3UHkTvTV6Gl5yYrcusJlSTfAsIXZTOcwFRzr4+XO3TT4mmXqBAoGBAIzh\nHwBbxfviPnkhgAnPZTu6KsKcYZ8OYr+sg8domexkeTw0qs6Tn0SAYzwStwgd9U8D\nhgWsiyoOtUAlhulfoE0iHeD28pH2M4GTtxvYwRAwSGqof68GCiZndHlGZVkncG5h\nj3pgb/r7xe2DmDtQhXZjd/xkqaeZvXjfmqRKNLYpAoGAL8NlrJT9JEHpLP6wLLQE\nUvtEx4zQOn0T8MCbTRLnWp8t/tjC/NfJHu6Bf/EHVmIEo8Jz8tIWQHRfu1MaPO08\ngISZ/oiO/rpRsACs6eDSBDMUxJcnz/fbtog4QC80Vmq+znGojzGH2SLgNaTNl6By\naW3beX5Smy+UlL2RleUIFEw=\n-----END PRIVATE KEY-----\n"
+    projectId: FIREBASE_PROJECT_ID,
+    clientEmail: FIREBASE_CLIENT_EMAIL,
+    privateKey: FIREBASE_PRIVATE_KEY,
   }),
 };
 if (!admin.apps.length) {
