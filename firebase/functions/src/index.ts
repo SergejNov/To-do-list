@@ -8,7 +8,7 @@
  */
 
 import {setGlobalOptions} from "firebase-functions";
-
+const { Firestore } = require("firebase-admin/firestore");
 
 // Start writing functions
 // https://firebase.google.com/docs/functions/typescript
@@ -37,7 +37,7 @@ import { Request, Response } from 'express';
 import * as dotenv from 'dotenv';
 dotenv.config({ path: '../dotenv.env' });
 
-// Initialize Firebase Admin SDK with environment variables
+// Initialize Firebase Admin
 const adminConfig = process.env.FUNCTIONS_EMULATOR ? {
   projectId: process.env.GCLOUD_PROJECT || 'to-do-list-382ed',
 } : {
@@ -48,12 +48,15 @@ const adminConfig = process.env.FUNCTIONS_EMULATOR ? {
     privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
   }),
 };
+if (!admin.apps.length) {
+  admin.initializeApp(adminConfig);
+}
 
-admin.initializeApp(adminConfig);
+// Get Firestore instance
+const db = admin.firestore();
 
-// Connect to Firestore emulator when running locally
+// Configure Firestore for local emulator in development
 if (process.env.FUNCTIONS_EMULATOR) {
-  const db = admin.firestore();
   db.settings({
     host: 'localhost:8080',
     ssl: false
@@ -66,14 +69,12 @@ export const helloWorld = onRequest((req: Request, res: Response) => {
 
 export const base1 = onRequest(async (req: Request, res: Response) => {
   try {
-    const db = admin.firestore();
-    
     // Test write
     const testDocRef = db.collection('test').doc('connection-test');
-    await testDocRef.set({
+    /*await testDocRef.set({
       message: 'Testing Firestore connection',
-      timestamp: admin.firestore.FieldValue.serverTimestamp()
-    });
+      timestamp: Firestore.FieldValue.serverTimestamp()
+    });*/
     
     // Test read
     const doc = await testDocRef.get();
@@ -86,7 +87,7 @@ export const base1 = onRequest(async (req: Request, res: Response) => {
     
     res.status(200).json({
       status: 'success',
-      message: 'Successfully connected to Firestore',
+      message: `Successfully connected to Firestore ${doc.data()?.message}`,
       testData: doc.data()
     });
     
